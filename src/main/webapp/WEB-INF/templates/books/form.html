@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${mode == 'edit'} ? 'Cập nhật sách' : 'Thêm sách mới'">Quản lý sách</title>
+    <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+</head>
+<body>
+<main class="page">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Thư viện</p>
+            <h1 th:text="${mode == 'edit'} ? 'Cập nhật sách' : 'Thêm sách mới'">Thêm sách mới</h1>
+        </div>
+        <a class="button button-secondary" th:href="@{/books}">Quay lại</a>
+    </header>
+
+    <form class="form-panel"
+          th:object="${book}"
+          th:action="${mode == 'edit'} ? @{/books/{id}/edit(id=${book.id})} : @{/books/create}"
+          method="post">
+        <div class="field">
+            <label for="title">Tiêu đề</label>
+            <input id="title" type="text" th:field="*{title}" placeholder="Nhập tiêu đề sách">
+            <p class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Lỗi tiêu đề</p>
+        </div>
+
+        <div class="field">
+            <label for="author">Tác giả</label>
+            <input id="author" type="text" th:field="*{author}" placeholder="Nhập tác giả">
+            <p class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}">Lỗi tác giả</p>
+        </div>
+
+        <div class="field">
+            <label for="genre">Thể loại</label>
+            <select id="genre" th:field="*{genre}">
+                <option value="">-- Chọn thể loại --</option>
+                <option th:each="genreItem : ${genres}" th:value="${genreItem}" th:text="${genreItem}"></option>
+            </select>
+            <p class="error" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}">Lỗi thể loại</p>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label for="year">Năm xuất bản</label>
+                <input id="year" type="number" th:field="*{year}" min="1900">
+                <p class="error" th:if="${#fields.hasErrors('year')}" th:errors="*{year}">Lỗi năm</p>
+            </div>
+
+            <div class="field">
+                <label for="pages">Số trang</label>
+                <input id="pages" type="number" th:field="*{pages}" min="20" max="2000">
+                <p class="error" th:if="${#fields.hasErrors('pages')}" th:errors="*{pages}">Lỗi số trang</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="publisher">Nhà xuất bản</label>
+            <input id="publisher" type="text" th:field="*{publisher}" placeholder="Không bắt buộc">
+            <p class="error" th:if="${#fields.hasErrors('publisher')}" th:errors="*{publisher}">Lỗi nhà xuất bản</p>
+        </div>
+
+        <div class="actions">
+            <button class="button" type="submit" th:text="${mode == 'edit'} ? 'Lưu thay đổi' : 'Thêm sách'">Lưu</button>
+            <a class="button button-secondary" th:href="@{/books}">Hủy</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
